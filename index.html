@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolkata Bus Finder - Live Bus Tracking</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-bus"></i>
+                <span class="brand-text">Kolkata Bus Finder</span>
+                <span class="live-badge">LIVE</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="nav-link" data-page="search">
+                    <i class="fas fa-search"></i> Search
+                </a>
+                <a href="#" class="nav-link" data-page="live-tracking">
+                    <i class="fas fa-map-marker-alt"></i> Live Tracking
+                </a>
+                <a href="#" class="nav-link" data-page="routes">
+                    <i class="fas fa-route"></i> All Routes
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn">Login</button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page active" id="home">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-title">
+                            <i class="fas fa-bus hero-icon"></i>
+                            <h1>Kolkata Bus Finder</h1>
+                        </div>
+                        <p class="hero-subtitle">Find live bus routes and real-time tracking across Kolkata</p>
+                        <div class="live-status">
+                            <div class="live-dot"></div>
+                            <span>Live Data • Updated <span id="currentTime"></span></span>
+                        </div>
+                    </div>
+
+                    <div class="search-card">
+                        <div class="search-form">
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <label class="input-label">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        From
+                                    </label>
+                                    <div class="input-container">
+                                        <input type="text" id="fromLocation" placeholder="Enter source location..." class="location-input">
+                                        <button class="voice-btn" data-target="fromLocation">
+                                            <i class="fas fa-microphone"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label class="input-label">
+                                        <i class="fas fa-navigation"></i>
+                                        To
+                                    </label>
+                                    <div class="input-container">
+                                        <input type="text" id="toLocation" placeholder="Enter destination..." class="location-input">
+                                        <button class="voice-btn" data-target="toLocation">
+                                            <i class="fas fa-microphone"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swap-container">
+                                <button class="swap-btn" id="swapLocations">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                            </div>
+
+                            <button class="search-btn" id="searchBuses">
+                                <i class="fas fa-search"></i>
+                                Find Live Buses
+                            </button>
+
+                            <div class="popular-destinations">
+                                <div class="section-title">
+                                    <i class="fas fa-star"></i>
+                                    Popular Destinations
+                                </div>
+                                <div class="destinations-grid">
+                                    <button class="destination-btn" data-location="Ultadanga">Ultadanga</button>
+                                    <button class="destination-btn" data-location="Ruby">Ruby</button>
+                                    <button class="destination-btn" data-location="Saltlake">Saltlake</button>
+                                    <button class="destination-btn" data-location="Howrah Station">Howrah Station</button>
+                                    <button class="destination-btn" data-location="Sealdah Station">Sealdah Station</button>
+                                    <button class="destination-btn" data-location="Park Street">Park Street</button>
+                                    <button class="destination-btn" data-location="Gariahat">Gariahat</button>
+                                    <button class="destination-btn" data-location="New Town">New Town</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results Page -->
+        <div class="page" id="search">
+            <div class="page-header">
+                <div class="container">
+                    <button class="back-btn" data-page="home">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="page-info">
+                        <h2 id="searchTitle">Search Results</h2>
+                        <p id="searchSubtitle">Loading routes...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div id="searchResults" class="search-results">
+                    <div class="loading-spinner">
+                        <i class="fas fa-bus loading-icon"></i>
+                        <p>Finding Live Buses...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Tracking Page -->
+        <div class="page" id="live-tracking">
+            <div class="page-header">
+                <div class="container">
+                    <button class="back-btn" data-page="home">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="page-info">
+                        <h2>
+                            <div class="live-dot"></div>
+                            Live Bus Tracking
+                        </h2>
+                        <p>Last updated: <span id="lastUpdated"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="live-status-card">
+                    <div class="live-indicator">
+                        <div class="live-dot"></div>
+                        <div>
+                            <h3>Live Tracking Active</h3>
+                            <p id="liveBusCount">Loading live buses...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="liveTrackingResults" class="live-tracking-results">
+                    <div class="loading-spinner">
+                        <i class="fas fa-bus loading-icon"></i>
+                        <p>Loading Live Tracking...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Routes Page -->
+        <div class="page" id="routes">
+            <div class="page-header">
+                <div class="container">
+                    <button class="back-btn" data-page="home">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="page-info">
+                        <h2>All Bus Routes</h2>
+                        <p id="routesCount">Loading routes...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="filters-card">
+                    <div class="search-filter">
+                        <div class="search-input-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="routeSearch" placeholder="Search by route number, from, or to location...">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All Routes</button>
+                            <button class="filter-btn" data-filter="ac">
+                                <i class="fas fa-bolt"></i> AC Buses
+                            </button>
+                            <button class="filter-btn" data-filter="non-ac">Non-AC Buses</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="routesGrid" class="routes-grid">
+                    <div class="loading-spinner">
+                        <i class="fas fa-bus loading-icon"></i>
+                        <p>Loading Routes...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                Bus Assistant
+            </div>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <i class="fas fa-robot"></i>
+                    <p>Hi! I'm your Bus Assistant. Ask me about routes, timings, or any bus-related queries!</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask about bus routes, timings...">
+            <button id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Voice Recognition Status -->
+    <div class="voice-status" id="voiceStatus">
+        <div class="voice-animation">
+            <div class="voice-wave"></div>
+            <div class="voice-wave"></div>
+            <div class="voice-wave"></div>
+        </div>
+        <p>Listening... Speak now</p>
+        <button class="voice-stop" id="voiceStop">Stop</button>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
